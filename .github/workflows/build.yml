@@ -14,10 +14,13 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip setuptools wheel
+
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install hid vgamepad pyinstaller
+          python -m pip install --only-binary=:all: hid
+          python -m pip install vgamepad pyinstaller
 
       - name: Build EXE
         run: python -m PyInstaller --clean --onefile --windowed --name ControllerBridge controller_bridge_settings.py
