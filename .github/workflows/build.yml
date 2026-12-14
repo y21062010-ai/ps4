@@ -20,7 +20,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --only-binary=:all: hid
-          python -m pip install vgamepad pyinstaller
+          python -m pip install vgamepad==0.1.0 pyinstaller
 
       - name: Build EXE
         run: python -m PyInstaller --clean --onefile --windowed --name ControllerBridge controller_bridge_settings.py
