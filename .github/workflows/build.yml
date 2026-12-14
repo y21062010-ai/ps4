@@ -17,11 +17,14 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
+        env:
+          VGAMEPAD_SKIP_VIGEMBUS_INSTALL: "true"
         run: |
           python -m pip install --upgrade pip
-          python -m pip install hid vgamepad pyinstaller
+          python -m pip install hid pyinstaller
+          python -m pip install vgamepad
 
-      - name: Build Controller Bridge
+      - name: Build EXE
         run: |
           python -m PyInstaller --clean --noconfirm --onefile --windowed --name ControllerBridge controller_bridge_settings.py
 
